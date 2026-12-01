@@ -151,7 +151,7 @@ section.band{padding:clamp(76px,10vw,128px) 0;border-top:1px solid var(--line)}
 .card h3{font-size:clamp(36px,4vw,52px);margin-bottom:14px}
 .card p{color:var(--bone-2)}
 .dots{display:flex;gap:8px;margin:22px 0 26px}
-.dots{align-items:center}
+.dots{align-items:center;flex-wrap:wrap}
 .dots .gone{color:var(--grey);border-color:var(--grey);position:relative}
 .dots .gone::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:2px;background:var(--bone-2);transform:rotate(-45deg)}
 .dots .left{font-family:var(--display);letter-spacing:.14em;font-size:18px;color:var(--blue);margin-left:8px}
