@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Welcome | Vortura Coaching</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="assets/vortura-v-bone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.welcome{padding-top:clamp(44px,7vw,80px);padding-bottom:clamp(64px,9vw,110px);max-width:900px}
+.welcome h1{font-size:clamp(52px,9vw,104px);margin-bottom:18px}
+.welcome .lead{color:var(--bone-2);font-size:clamp(17px,1.9vw,20px);max-width:620px}
+.w-step{margin-top:clamp(44px,6vw,64px);padding-top:clamp(28px,4vw,40px);border-top:1px solid var(--line)}
+.w-step h2{font-size:clamp(36px,5vw,56px);margin-bottom:14px;display:flex;gap:14px;align-items:baseline}
+.w-step h2 .n{color:var(--blue);font-size:.7em;letter-spacing:.06em}
+.w-step p{color:var(--bone-2);max-width:640px;margin-bottom:14px}
+.w-step p b{color:var(--bone);font-weight:600}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.wplan{background:var(--ink-2);border:1px solid var(--line);padding:clamp(22px,3vw,30px);display:flex;flex-direction:column;gap:10px}
+.wplan.hl{border-color:var(--blue)}
+.wplan .tag{font-family:var(--display);letter-spacing:.18em;font-size:14px;color:var(--blue)}
+.wplan h3{font-size:clamp(30px,3.6vw,38px)}
+.wplan .price{font-family:var(--display);font-size:clamp(46px,6vw,60px);line-height:1;letter-spacing:.01em}
+.wplan .price small{font-size:.42em;color:var(--bone-2);letter-spacing:.1em;margin-left:4px}
+.wplan p{margin:0;font-size:15px}
+.wplan .btn{margin-top:auto;width:100%}
+.wplan .btn.pending{background:var(--ink-3);color:var(--bone-2);border:1px dashed var(--grey);cursor:default;transform:none}
+.wplan .space{flex:1}
+.fine{font-size:14px;margin-top:16px}
+.next{list-style:none;display:grid;gap:14px;margin-top:22px;counter-reset:n}
+.next li{background:var(--ink-2);border:1px solid var(--line);padding:20px 22px 20px 66px;position:relative;counter-increment:n}
+.next li::before{content:counter(n);position:absolute;left:22px;top:16px;font-family:var(--display);font-size:30px;color:var(--blue);line-height:1}
+.next h3{font-size:26px;margin-bottom:6px}
+.next p{margin:0;font-size:16px}
+.next .btn{margin-top:14px;font-size:17px;padding:12px 20px 10px}
+.w-step .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.sign{margin-top:clamp(44px,6vw,64px);font-family:var(--display);font-size:clamp(30px,4vw,40px);letter-spacing:.02em;line-height:1.05}
+.sign .blue{color:var(--blue)}
+@media (max-width:420px){.next li{padding:18px 18px 18px 54px}.next li::before{left:18px}.w-step h2{gap:10px}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<header class="top"><div class="wrap"><a class="logo" href="index.html" aria-label="Vortura home"><img src="assets/vortura-wordmark-bone.svg" alt="Vortura"></a></div></header>
+
+<main class="wrap welcome">
+  <span class="kicker">Welcome to Vortura</span>
+  <h1>You're in.<br><span class="blue">Let's get going.</span></h1>
+  <p class="lead">Good to have you on board. Three quick steps and we're up and running. It takes about five minutes.</p>
+
+  <section class="w-step" id="agreement">
+    <h2><span class="n">01</span>Read the client agreement</h2>
+    <p>You ticked to agree to this when you applied. Have one more read before you pay so you know exactly how it works: payments, the <b>3-month minimum</b>, pausing for injury, and how to cancel.</p>
+    <div class="btn-row"><a class="btn" href="https://claude.ai/artifact/JdBzqTWR4AzgMNNdBmaPqS" target="_blank" rel="noopener">Read the agreement</a></div>
+  </section>
+
+  <section class="w-step" id="pay">
+    <h2><span class="n">02</span>Set up your payment</h2>
+    <p>Pick the plan we agreed on our call. Payments go through Square and come out monthly. Nothing gets built until the first payment's in.</p>
+    <div class="plans">
+      <div class="wplan hl">
+        <span class="tag">First 5 only</span>
+        <h3>Vortura Founding Member</h3>
+        <div class="price">£79<small>/ MONTH</small></div>
+        <p>Locked in at this price for as long as you stay.</p>
+        <p>3-month minimum, then rolling monthly.</p>
+        <div class="space"></div>
+        <!-- SQUARE: replace href with the "Vortura Founding Member" share link, then remove the "pending" class and aria-disabled, and change the label to "Join for £79/month" -->
+        <a class="btn pending" href="#pay" aria-disabled="true" data-plan="founding">Link coming soon</a>
+      </div>
+      <div class="wplan">
+        <span class="tag">Standard</span>
+        <h3>Vortura Online Coaching</h3>
+        <div class="price">£99<small>/ MONTH</small></div>
+        <p>Everything included, same coaching, same support.</p>
+        <p>3-month minimum, then rolling monthly.</p>
+        <div class="space"></div>
+        <!-- SQUARE: replace href with the "Vortura Online Coaching" share link, then remove the "pending" class and aria-disabled, and change the label to "Join for £99/month" -->
+        <a class="btn pending" href="#pay" aria-disabled="true" data-plan="standard">Link coming soon</a>
+      </div>
+    </div>
+    <p class="fine">Not sure which one is yours? Message me on WhatsApp before you pay.</p>
+  </section>
+
+  <section class="w-step" id="next">
+    <h2><span class="n">03</span>What happens next</h2>
+    <ol class="next">
+      <li>
+        <h3>WhatsApp</h3>
+        <p>I'll message you on WhatsApp to say hello. That's where we talk day to day. Message me any time of day, with fast replies on weekdays especially.</p>
+      </li>
+      <li>
+        <h3>Strava</h3>
+        <p>Send me your Strava profile on WhatsApp and I'll follow you. Every session you log goes there, so I can see your training and give you feedback.</p>
+      </li>
+      <li>
+        <h3>Your plan, within 3 days</h3>
+        <p>Your first plan lands within 3 days of payment: training, food plan and your habit targets. It gets updated every month as you progress.</p>
+      </li>
+      <li>
+        <h3>Sunday check-in</h3>
+        <p>Every Sunday, fill in your weekly check-in. It takes a few minutes. I'll reply with feedback by Monday evening. Save this link somewhere handy.</p>
+        <a class="btn ghost" href="https://tally.so/r/xVYvdv" target="_blank" rel="noopener">Weekly check-in</a>
+      </li>
+    </ol>
+  </section>
+
+  <p class="sign">Turn it around.<br><span class="blue">Keep going.</span><br>Jaz</p>
+</main>
+
+<footer><div class="wrap">
+  <div><img src="assets/vortura-wordmark-bone.svg" alt="Vortura"><div>Questions? Email <a href="mailto:vorturacoaching@gmail.com" style="color:var(--bone)">vorturacoaching@gmail.com</a></div></div>
+  <div class="legal">© 2027 Vortura Coaching · <a href="privacy.html">Privacy policy</a></div>
+</div></footer>
+</body>
+</html>

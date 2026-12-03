@@ -2,7 +2,7 @@
 // Flags horizontal page overflow and any element whose content is clipped.
 const {chromium}=require('playwright');
 const path=require('path');
-const pages=['index.html','privacy.html'];
+const pages=['index.html','privacy.html','welcome.html'];
 const widths=[1920,1470,1366,1024,768,390,320];
 (async()=>{const b=await chromium.launch();let problems=0;
 for(const pg of pages)for(const w of widths){
