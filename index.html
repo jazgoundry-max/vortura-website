@@ -6,6 +6,15 @@
 <title>Vortura Coaching</title>
 <meta name="description" content="Online coaching for anyone who wants to get the most out of themselves. Training, food plans, weekly check-ins and direct support from Jaz. 5 founding spots for January.">
 <meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vortura Coaching">
+<meta property="og:title" content="Vortura Coaching | Turn it around. Keep going.">
+<meta property="og:description" content="Online coaching with Jaz. Training, food plans, weekly check-ins and direct support. 5 founding spots for January.">
+<meta property="og:url" content="https://vortura.co.uk/">
+<meta property="og:image" content="https://vortura.co.uk/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/vortura-v-bone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,10 +42,10 @@
 <!-- HERO: photo/video + quiz -->
 <section class="hero">
   <div class="wrap hero-grid">
-    <div class="hero-media">
+    <button class="hero-media" type="button" id="introOpen" aria-label="Watch the Vortura intro video">
       <img src="assets/hero-run.jpg" alt="Jaz running on an open road">
-      <div class="play"><i>▶</i>Intro video coming soon</div>
-    </div>
+      <span class="play"><i>▶</i>Watch the intro · 0:48</span>
+    </button>
     <div class="hero-copy">
       <span class="kicker">Vortura Coaching</span>
       <h1>Turn it around.<br><span class="blue">Keep going.</span></h1>
@@ -273,9 +282,24 @@
   </div>
 </footer>
 
+<div class="vmodal" id="introModal" hidden role="dialog" aria-modal="true" aria-label="Vortura intro video">
+  <div class="vbox">
+    <button class="vclose" type="button" id="introClose" aria-label="Close video">✕</button>
+    <video id="introVid" src="assets/intro.mp4" poster="assets/intro-poster.jpg" controls playsinline preload="none"></video>
+  </div>
+</div>
+
 <div class="mob-cta" id="mobCta"><a class="btn wide" href="https://tally.so/r/Gel5pO" target="_blank" rel="noopener">Apply now →</a></div>
 
 <script>
+(()=>{
+  const m=document.getElementById('introModal'), v=document.getElementById('introVid'), o=document.getElementById('introOpen');
+  const close=()=>{v.pause();m.hidden=true;document.body.style.overflow='';o.focus();};
+  o.addEventListener('click',()=>{m.hidden=false;document.body.style.overflow='hidden';v.play().catch(()=>{});});
+  document.getElementById('introClose').addEventListener('click',close);
+  m.addEventListener('click',e=>{if(e.target===m)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close();});
+})();
 (()=>{
   const qs=[...document.querySelectorAll('#quiz .q')], prog=document.getElementById('qProg'), stepEl=document.getElementById('qStep'), back=document.getElementById('qBack'), go=document.getElementById('qGo');
   const keys=['training','hours','start'], answers={}; let cur=0;
